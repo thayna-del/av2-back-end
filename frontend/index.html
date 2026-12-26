@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conveniência Digital</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Conveniência Digital</h1>
+    <p>O caderno da loja, agora no computador.</p>
+  </header>
+
+  <main>
+    <section id="area-login">
+      <h2>Entrar</h2>
+      <form id="form-login">
+        <label>E-mail <input type="email" id="email" required></label>
+        <label>Senha <input type="password" id="senha" required></label>
+        <button type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <div id="area-loja" hidden>
+      <p id="saudacao"></p>
+
+      <section>
+        <h2 id="titulo-form">Cadastrar mercadoria</h2>
+        <form id="form-mercadoria">
+          <input type="hidden" id="id">
+          <label>Nome <input id="nome" required></label>
+          <label>Preço (R$) <input type="number" id="preco" step="0.01" min="0.01" required></label>
+          <label>Categoria <input id="categoria" required></label>
+          <label>Estoque <input type="number" id="estoque" step="1" min="0" required></label>
+          <label>Validade <input type="date" id="dataValidade" required></label>
+          <button type="submit">Salvar</button>
+          <button type="button" id="cancelar">Limpar</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Estoque</h2>
+        <div class="tabela">
+          <table>
+            <thead>
+              <tr><th>Nome</th><th>Preço</th><th>Categoria</th><th>Qtd.</th><th>Validade</th><th>Ações</th></tr>
+            </thead>
+            <tbody id="lista"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <p id="aviso" role="status"></p>
+  </main>
+</body>
+</html>

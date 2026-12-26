@@ -1,0 +1,350 @@
+{
+  "info": {
+    "name": "Conveniencia Digital",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Cadastrar usuario 201",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/usuarios",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Thayná\",\n  \"email\": \"thayna2026@gmail.com\",\n  \"senha\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "02 Login 200",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"thayna2026@gmail.com\",\n  \"senha\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "03 Login senha errada 401",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"thayna2026@gmail.com\",\n  \"senha\": \"errada\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "04 Cadastrar mercadoria 201",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/mercadorias",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Suco de Uva 1L\",\n  \"preco\": 8.9,\n  \"categoria\": \"Bebidas\",\n  \"estoque\": 12,\n  \"dataValidade\": \"2027-12-31\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "05 Listar 200",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/mercadorias",
+        "header": []
+      }
+    },
+    {
+      "name": "06 ID nao numerico 400",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/mercadorias/abc",
+        "header": []
+      }
+    },
+    {
+      "name": "07 Preco zero 400",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/mercadorias",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Suco de Uva 1L\",\n  \"preco\": 0,\n  \"categoria\": \"Bebidas\",\n  \"estoque\": 12,\n  \"dataValidade\": \"2027-12-31\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "08 Produto vencido 400 (tema)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/mercadorias",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Suco de Uva 1L\",\n  \"preco\": 8.9,\n  \"categoria\": \"Bebidas\",\n  \"estoque\": 12,\n  \"dataValidade\": \"2020-01-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "09 Email duplicado 409",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/usuarios",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Thayná\",\n  \"email\": \"thayna2026@gmail.com\",\n  \"senha\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10 Email sem arroba 400",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/usuarios",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Thayná\",\n  \"email\": \"semarroba\",\n  \"senha\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "11 Login sem senha 400",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"thayna2026@gmail.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "12 Buscar id 1 200",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/mercadorias/1",
+        "header": []
+      }
+    },
+    {
+      "name": "13 Buscar inexistente 404",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/mercadorias/999",
+        "header": []
+      }
+    },
+    {
+      "name": "14 Editar id 1 200",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/mercadorias/1",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Refrigerante Cola 2L\",\n  \"preco\": 10.0,\n  \"categoria\": \"Bebidas\",\n  \"estoque\": 12,\n  \"dataValidade\": \"2027-12-31\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "15 Editar inexistente 404",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/mercadorias/999",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Suco de Uva 1L\",\n  \"preco\": 8.9,\n  \"categoria\": \"Bebidas\",\n  \"estoque\": 12,\n  \"dataValidade\": \"2027-12-31\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "16 Editar id invalido 400",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/mercadorias/abc",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Suco de Uva 1L\",\n  \"preco\": 8.9,\n  \"categoria\": \"Bebidas\",\n  \"estoque\": 12,\n  \"dataValidade\": \"2027-12-31\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "17 Editar vencido 400",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/mercadorias/1",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Suco de Uva 1L\",\n  \"preco\": 8.9,\n  \"categoria\": \"Bebidas\",\n  \"estoque\": 12,\n  \"dataValidade\": \"2020-01-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "18 Excluir id 2 204",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/mercadorias/2",
+        "header": []
+      }
+    },
+    {
+      "name": "19 Excluir inexistente 404",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/mercadorias/999",
+        "header": []
+      }
+    },
+    {
+      "name": "20 Excluir id invalido 400",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/mercadorias/abc",
+        "header": []
+      }
+    }
+  ]
+}

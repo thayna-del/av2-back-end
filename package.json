@@ -1,0 +1,16 @@
+{
+  "name": "conveniencia-digital",
+  "version": "1.0.0",
+  "description": "Atividade Final de Desenvolvimento Web Back-End — UEPB, Campus V Prof. Dr. Gabriel de Sá",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}
